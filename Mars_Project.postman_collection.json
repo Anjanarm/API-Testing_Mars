@@ -1,0 +1,1006 @@
+{
+  "info": {
+    "_postman_id": "37316d17-ff9d-4557-8446-d64e5bfaa4f7",
+    "name": "Mars_Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57466516",
+    "_collection_link": "https://go.postman.co/collection/57466516-37316d17-ff9d-4557-8446-d64e5bfaa4f7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "ValidSignIn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var response = pm.response.json();\r",
+                  "pm.environment.set(\"token\", response.token.token);\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"rememberMe\": false,\r\n    \"email\": \"ajvmvp@gmail.com\",\r\n    \"password\": \"4335123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60968/authentication/authentication/signin",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60968",
+              "path": [
+                "authentication",
+                "authentication",
+                "signin"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Availability",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"AvailabilityType\": \"1\",\r\n    \"AvailableHours\": \"0\",\r\n    \"EarnTarget\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/updateAvailability",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "updateAvailability"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Language",
+      "item": [
+        {
+          "name": "AddLanguage",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();    \r",
+                  "pm.collectionVariables.set(\"id\", response.id);\r",
+                  "pm.test(\"Add a language\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(true);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"{{LanguageName}}\",\r\n    \"level\": \"{{LanguageLevel}}\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/addLanguage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "addLanguage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateLanguage",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();\r",
+                  "//pm.environment.set(\"id\",jsonData.id);\r",
+                  "pm.test(\"To check the language is updated\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"Language added successfully\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"{{id}}\",\r\n    \"name\": \"{{LanguageName}}\",\r\n    \"level\": \"{{UpdatedLevel}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/updateLanguage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "updateLanguage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Language",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"To check the language has been deleted\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.language).to.eql(pm.environment.get(\"LanguageName\"));\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"{{id}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/deleteLanguage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "deleteLanguage"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Skill",
+      "item": [
+        {
+          "name": "AddSkill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();    \r",
+                  "pm.collectionVariables.set(\"skillid\", response.id);\r",
+                  "pm.test(\"Add a skill\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(true);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"PersonSkillId\": 0,\r\n    \"Skill\": \"{{SkillName}}\",\r\n    \"ExperienceLevel\": \"{{SkillLevel}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/addSkill",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "addSkill"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateSkill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"To check the skill is updated\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(true);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"PersonSkillId\": \"{{skillid}}\",\r\n    \"Skill\": \"{{SkillName}}\",\r\n    \"ExperienceLevel\": \"{{UpdatedSkillLevel}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/updateSkill",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "updateSkill"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteSkill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"To check the skill has been deleted\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.skill).to.eql(pm.environment.get(\"SkillName\"));\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"PersonSkillId\": \"{{skillid}}\",\r\n    \"Skill\": \"{{SkillName}}\",\r\n    \"ExperienceLevel\": \"{{SkillLevel}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/deleteSkill",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "deleteSkill"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative Testing",
+      "item": [
+        {
+          "name": "InvalidSignIn Wrong password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Invalid SignIn\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.isSuccess).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"rememberMe\": false,\r\n    \"email\": \"ajvmvp@gmail.com\",\r\n    \"password\": \"4335\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60968/authentication/authentication/signin",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60968",
+              "path": [
+                "authentication",
+                "authentication",
+                "signin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "InvalidSignIn Wrong email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Invalid SignIn\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.isSuccess).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"rememberMe\": false,\r\n    \"email\": \"ajv@gmail.com\",\r\n    \"password\": \"4335123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60968/authentication/authentication/signin",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60968",
+              "path": [
+                "authentication",
+                "authentication",
+                "signin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ValidSignIn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var response = pm.response.json();\r",
+                  "pm.environment.set(\"token\", response.token.token);\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"rememberMe\": false,\r\n    \"email\": \"ajvmvp@gmail.com\",\r\n    \"password\": \"4335123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60968/authentication/authentication/signin",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60968",
+              "path": [
+                "authentication",
+                "authentication",
+                "signin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AddLanguage Empty Language Field",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();    \r",
+                  "pm.collectionVariables.set(\"id\", response.id);\r",
+                  "pm.test(\"Add a language\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(false);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"\",\r\n    \"level\": \"{{LanguageLevel}}\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/addLanguage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "addLanguage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Language",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"{{id}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/deleteLanguage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "deleteLanguage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AddLanguage Large Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();    \r",
+                  "pm.collectionVariables.set(\"id\", response.id);\r",
+                  "pm.test(\"Add a language\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(false);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\",\r\n    \"level\": \"{{LanguageLevel}}\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/addLanguage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "addLanguage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Language",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*pm.test(\"To check the language has been deleted\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.language).to.eql(pm.environment.get(\"LanguageName\"));\r",
+                  "});\r",
+                  "\r",
+                  "*/\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"{{id}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/deleteLanguage",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "deleteLanguage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AddSkill Empty Skill field",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();    \r",
+                  "pm.collectionVariables.set(\"skillid\", response.id);\r",
+                  "pm.test(\"Add a skill\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(true);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"PersonSkillId\": 0,\r\n    \"Skill\": \"\",\r\n    \"ExperienceLevel\": \"{{SkillLevel}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/addSkill",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "addSkill"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteSkill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*pm.test(\"To check the skill has been deleted\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.skill).to.eql(pm.environment.get(\"SkillName\"));\r",
+                  "});\r",
+                  "*/"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"PersonSkillId\": \"{{skillid}}\",\r\n    \"Skill\": \"\",\r\n    \"ExperienceLevel\": \"{{SkillLevel}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:60190/profile/profile/deleteSkill",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "60190",
+              "path": [
+                "profile",
+                "profile",
+                "deleteSkill"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "skillid",
+      "value": ""
+    }
+  ]
+}
